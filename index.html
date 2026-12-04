@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu Memory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🧠 Jeu Memory</h1>
+        <p class="sous-titre">Retrouvez toutes les paires le plus vite possible !</p>
+    </header>
+
+    <main>
+
+       
+        <section class="panneau" aria-label="Paramètres">
+            <div class="champ">
+                <label for="niveau">Niveau</label>
+                <select id="niveau">
+                    <option value="facile">Facile (6 paires)</option>
+                    <option value="moyen">Moyen (8 paires)</option>
+                    <option value="difficile">Difficile (12 paires)</option>
+                </select>
+            </div>
+
+            <div class="champ">
+                <label for="theme">Thème</label>
+                <select id="theme">
+                    <option value="animaux">🐱 Animaux</option>
+                    <option value="fruits">🍎 Fruits</option>
+                    <option value="espace">🚀 Espace</option>
+                </select>
+            </div>
+
+            <button id="btnRejouer" class="btn">Nouvelle partie</button>
+        </section>
+
+        
+        <section class="stats" aria-live="polite">
+            <div class="stat">Coups : <strong id="coups">0</strong></div>
+            <div class="stat">Temps : <strong id="temps">0</strong> s</div>
+            <div class="stat">Meilleur : <strong id="meilleur">-</strong></div>
+        </section>
+
+        
+        <section id="plateau" aria-label="Plateau de jeu"></section>
+
+        
+        <section class="scores">
+            <h2>🏆 Meilleurs scores</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Coups</th>
+                        <th>Temps</th>
+                    </tr>
+                </thead>
+                <tbody id="corpsScores"></tbody>
+            </table>
+            <button id="btnReset" class="btn btn-danger">Réinitialiser les scores</button>
+        </section>
+    </main>
+
+    
+    <div id="victoire" class="cache" role="dialog" aria-modal="true" aria-labelledby="titreVictoire">
+        <div class="boite">
+            <h2 id="titreVictoire">🎉 Bravo !</h2>
+            <p id="texteVictoire"></p>
+            <button id="btnFermer" class="btn">Rejouer</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 - Projet Front-End - HTML, CSS et JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

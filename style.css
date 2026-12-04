@@ -1,0 +1,250 @@
+
+:root {
+    --fond: #1e1e2f;
+    --panneau: #2d2d44;
+    --carte: #3498db;
+    --carte-trouvee: #2ecc71;
+    --accent: #f1c40f;
+    --danger: #e74c3c;
+    --texte: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    padding: 20px 15px 5px;
+}
+
+header h1 {
+    margin: 0;
+    animation: apparition 0.8s;
+}
+
+.sous-titre {
+    margin: 6px 0 0;
+    color: #b8b8d0;
+}
+
+footer {
+    margin-top: auto;
+    padding: 20px;
+    font-size: 13px;
+    color: #8c8ca8;
+}
+
+main {
+    width: 100%;
+    max-width: 520px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.panneau {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+select {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.stat {
+    background: var(--panneau);
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+#plateau {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+}
+
+.carte {
+    aspect-ratio: 1;
+    perspective: 600px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.carte:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.interieur {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.carte.retournee .interieur,
+.carte.trouvee .interieur {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    font-size: clamp(1.4rem, 6vw, 2.4rem);
+}
+
+.dos {
+    background: var(--carte);
+    color: white;
+    font-weight: bold;
+}
+
+.avant {
+    background: white;
+    transform: rotateY(180deg);
+}
+
+.carte.trouvee .avant {
+    background: var(--carte-trouvee);
+    animation: rebond 0.4s;
+}
+
+@keyframes rebond {
+    50% { transform: rotateY(180deg) scale(1.15); }
+}
+
+.scores {
+    background: var(--panneau);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.scores h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+th {
+    color: var(--accent);
+}
+
+#victoire {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+#victoire.cache {
+    display: none;
+}
+
+.boite {
+    background: var(--panneau);
+    padding: 25px 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 360px;
+    animation: apparition 0.5s;
+}
+
+.boite h2 {
+    margin-top: 0;
+}
+
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    main { padding: 10px; }
+    #plateau { gap: 6px; }
+    .stat { padding: 6px 10px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
